@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+	<Package
+		Name="SampleApp Setup"
+		Language="1033"
+		Version="1.0.0.0"
+		Manufacturer="SwinburneStudent"
+		UpgradeCode="{68411D7C-1FCA-4D34-BEFB-613FF0E41351}"
+		Scope="perMachine">
+
+		<MajorUpgrade
+			DowngradeErrorMessage="A newer version of SampleApp is already installed." />
+
+		<MediaTemplate EmbedCab="yes" />
+
+		<StandardDirectory Id="ProgramFiles64Folder">
+			<Directory Id="INSTALLFOLDER" Name="SampleApp" />
+		</StandardDirectory>
+
+		<ComponentGroup
+			Id="SampleAppComponents"
+			Directory="INSTALLFOLDER">
+
+			<Component
+				Id="MainExecutable"
+				Guid="{F5F11247-A824-4E10-8B7F-6256BE386491}">
+
+				<File
+					Id="SampleAppEXE"
+					Source="$(var.SampleApp.TargetPath)"
+					KeyPath="yes" />
+			</Component>
+		</ComponentGroup>
+
+		<Feature
+			Id="ProductFeature"
+			Title="SampleAppSetup"
+			Level="1">
+
+			<ComponentGroupRef Id="SampleAppComponents" />
+		</Feature>
+	</Package>
+</Wix>

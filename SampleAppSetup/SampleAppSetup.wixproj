@@ -1,0 +1,12 @@
+﻿<Project Sdk="WixToolset.Sdk/7.0.0">
+	<PropertyGroup>
+		<AcceptEula>wix7</AcceptEula>
+	</PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ExampleComponents.wxs" />
+    <Compile Remove="Folders.wxs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SampleApp\SampleApp.csproj" />
+  </ItemGroup>
+</Project>
